@@ -117,6 +117,15 @@ case "$board" in
 		[ "$PHYNBR" = "0" ] && echo "$addr" > /sys${DEVPATH}/macaddress
 		[ "$PHYNBR" = "1" ] && macaddr_setbit_la $(macaddr_add $addr 1) > /sys${DEVPATH}/macaddress
 		;;
+	dinstar,ds100-256m)
+		# Derive both radio MACs from the bdinfo base MAC at 0xde00.
+		# gmac0 = base, gmac1 = base+1, LAN = base+2, WAN = base+3,
+		# WiFi 2.4G = base+4, WiFi 5G = base+5.
+		addr=$(mtd_get_mac_binary bdinfo 0xde00)
+		[ -n "$addr" ] || exit 0
+		[ "$PHYNBR" = "0" ] && macaddr_add "$addr" 4 > /sys${DEVPATH}/macaddress
+		[ "$PHYNBR" = "1" ] && macaddr_add "$addr" 5 > /sys${DEVPATH}/macaddress
+		;;
 	dlink,aquila-pro-ai-m30-a1)
 		addr=$(mtd_get_mac_binary "Odm" 0x81)
 		[ "$PHYNBR" = "1" ] && macaddr_add $addr 3 > /sys${DEVPATH}/macaddress

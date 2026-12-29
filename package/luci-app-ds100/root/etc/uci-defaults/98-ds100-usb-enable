@@ -1,0 +1,8 @@
+#!/bin/sh
+#
+# The init script is required to restore USB 2.0-only mode before fstab
+# mounts filesystems on the next boot.
+#
+[ -x /etc/init.d/ds100-usb ] || exit 0
+/etc/init.d/ds100-usb enabled || /etc/init.d/ds100-usb enable
+exit 0

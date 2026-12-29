@@ -95,6 +95,15 @@ mediatek_setup_interfaces()
 	netcore,n60|\
 	netcore,n60-pro|\
 	nradio,c8-668gl|\
+	nradio,c8-660)
+		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
+		;;
+	dinstar,ds100-256m)
+		# The vendor silkscreen has four RJ45 ports all labelled LAN, but
+		# the first port is the upstream port.  DTS labels it "wan" and
+		# numbers the remaining ports lan1, lan2, lan3 in order.
+		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
+		;;
 	ruijie,rg-x60-pro|\
 	tplink,ex820v|\
 	unielec,u7981-01*|\
@@ -405,6 +414,26 @@ mediatek_setup_macs()
 		lan_mac=$(mmc_get_mac_ascii bdinfo "fac_mac ")
 		wan_mac=$(macaddr_add "$lan_mac" 2)
 		label_mac=$lan_mac
+		;;
+	nradio,c8-660)
+		lan_mac=$(mtd_get_mac_binary bdinfo 0x9)
+		wan_mac=$(macaddr_add "$lan_mac" 1)
+		label_mac=$lan_mac
+		;;
+	dinstar,ds100-256m)
+		# All MACs are derived from the bdinfo base MAC at 0xde00.
+		# gmac0 = base, gmac1 = base+1 (both set by DTS nvmem);
+		# LAN = base+2, WAN = base+3; WiFi 2.4G/5G = base+4/+5.
+		label_mac=$(mtd_get_mac_binary bdinfo 0xde00)
+		case "$label_mac" in
+		''|00:00:00:00:00:00|ff:ff:ff:ff:ff:ff)
+			label_mac=""
+			;;
+		*)
+			lan_mac=$(macaddr_add "$label_mac" 2)
+			wan_mac=$(macaddr_add "$label_mac" 3)
+			;;
+		esac
 		;;
 	qihoo,360t7)
 		lan_mac=$(mtd_get_mac_ascii factory lanMac)

@@ -1,0 +1,86 @@
+#!/bin/sh
+#
+# DS100 USB link-speed switch.
+# "usb2" disables the SuperSpeed root-hub ports through the standard USB
+# core port "disable" attribute. The same device then reconnects over the
+# USB 2.0 wires. "usb3" enables the SuperSpeed ports again (replug needed).
+
+SYSUSB=${DS100_SYSUSB:-/sys/bus/usb/devices}
+CFG=ds100
+
+log() {
+	logger -t ds100-usb "$@" 2>/dev/null
+}
+
+ss_ports() {
+	for h in "$SYSUSB"/usb*; do
+		[ -r "$h/speed" ] || continue
+		speed=$(cat "$h/speed" 2>/dev/null)
+		case "$speed" in
+			''|*[!0-9]*) continue ;;
+		esac
+		[ "$speed" -ge 5000 ] 2>/dev/null || continue
+		for f in "$h"/*-0:1.0/usb*-port*/disable; do
+			[ -f "$f" ] && printf '%s\n' "$f"
+		done
+	done
+}
+
+saved_mode() {
+	[ "$(uci -q get $CFG.usb.usb2_only)" = "1" ] && echo usb2 || echo usb3
+}
+
+set_ports() {
+	local val="$1" f ok=0 total=0
+	for f in $(ss_ports); do
+		total=$((total + 1))
+		echo "$val" > "$f" 2>/dev/null && ok=$((ok + 1))
+	done
+	[ "$total" -gt 0 ] && [ "$ok" -eq "$total" ]
+}
+
+cmd_status() {
+	local mode n
+	mode=$(saved_mode)
+	n=$(ss_ports | wc -l)
+	printf 'USB_MODE=%s\nUSB3_PORTS=%s\n' "$mode" "$n"
+}
+
+cmd_mode() {
+	local target="$1" val
+	case "$target" in
+		usb2) val=1 ;;
+		usb3) val=0 ;;
+		*) echo "usage: ds100-usb mode usb2|usb3" >&2; return 2 ;;
+	esac
+
+	if [ -z "$(ss_ports)" ]; then
+		echo "USB 3.0 root port not found" >&2
+		return 1
+	fi
+	if ! set_ports "$val"; then
+		echo "failed to change USB 3.0 port state" >&2
+		return 1
+	fi
+
+	uci -q get $CFG.usb >/dev/null || uci set $CFG.usb=usb
+	uci set $CFG.usb.usb2_only="$val"
+	uci commit $CFG
+	log "USB mode set to $target"
+}
+
+cmd_apply() {
+	[ "$(saved_mode)" = "usb2" ] || return 0
+	if ! set_ports 1; then
+		log "USB 3.0 port state could not be applied"
+		return 1
+	fi
+	log "USB 2.0-only mode applied"
+}
+
+case "$1" in
+	status) cmd_status ;;
+	mode) cmd_mode "$2" ;;
+	apply) cmd_apply ;;
+	*) echo "usage: ds100-usb status|mode usb2|usb3|apply" >&2; exit 2 ;;
+esac

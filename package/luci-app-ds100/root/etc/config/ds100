@@ -1,0 +1,2 @@
+config usb 'usb'
+	option usb2_only '0'

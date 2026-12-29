@@ -1,0 +1,30 @@
+#!/bin/sh
+
+. /lib/functions.sh
+. /lib/functions/system.sh
+
+model=$(cat /tmp/sysinfo/model 2>/dev/null)
+[ -n "$model" ] || model=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null)
+version=$(sed -n 's/^DS100_FIRMWARE_VERSION=//p' /etc/ds100-release 2>/dev/null | head -n 1)
+
+bdinfo_mac=$(mtd_get_mac_binary bdinfo 0xde00 2>/dev/null)
+
+printf 'MODEL=%s\n' "$model"
+printf 'FIRMWARE=%s\n' "$version"
+printf 'BDINFO_MAC=%s\n' "$bdinfo_mac"
+
+case "$bdinfo_mac" in
+''|00:00:00:00:00:00|ff:ff:ff:ff:ff:ff)
+	printf 'GMAC0_MAC=\nGMAC1_MAC=\nLAN_MAC=\nWAN_MAC=\nWIFI2G_MAC=\nWIFI5G_MAC=\n'
+	;;
+*)
+	printf 'GMAC0_MAC=%s\n' "$bdinfo_mac"
+	printf 'GMAC1_MAC=%s\n' "$(macaddr_add "$bdinfo_mac" 1)"
+	printf 'LAN_MAC=%s\n' "$(macaddr_add "$bdinfo_mac" 2)"
+	printf 'WAN_MAC=%s\n' "$(macaddr_add "$bdinfo_mac" 3)"
+	printf 'WIFI2G_MAC=%s\n' "$(macaddr_add "$bdinfo_mac" 4)"
+	printf 'WIFI5G_MAC=%s\n' "$(macaddr_add "$bdinfo_mac" 5)"
+	;;
+esac
+
+exit 0

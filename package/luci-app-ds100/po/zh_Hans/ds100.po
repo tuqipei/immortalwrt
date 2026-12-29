@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-ds100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 00:00+0800\n"
+"PO-Revision-Date: 2026-12-29 00:00+0800\n"
+"Last-Translator: tuqipei\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Firmware"
+msgstr "固件版本"
+
+msgid "bdinfo base MAC (offset 0xde00)"
+msgstr "bdinfo 基址 MAC（偏移 0xde00）"
+
+msgid "GMAC0 MAC (base)"
+msgstr "GMAC0 MAC（基址）"
+
+msgid "GMAC1 MAC (base+1)"
+msgstr "GMAC1 MAC（基址+1）"
+
+msgid "LAN MAC (base+2)"
+msgstr "LAN MAC（基址+2）"
+
+msgid "WAN MAC (base+3)"
+msgstr "WAN MAC（基址+3）"
+
+msgid "WiFi 2.4G MAC (base+4)"
+msgstr "WiFi 2.4G MAC（基址+4）"
+
+msgid "WiFi 5G MAC (base+5)"
+msgstr "WiFi 5G MAC（基址+5）"
+
+msgid "DS100 board information"
+msgstr "DS100 板载信息"
+
+msgid "Read-only board information. All MAC addresses are derived from the bdinfo base MAC at offset 0xde00; Factory MAC fields are not used."
+msgstr "只读板载信息。所有 MAC 地址均由偏移 0xde00 处的 bdinfo 基址 MAC 派生，不使用 Factory MAC 字段。"
+
+msgid "Wireless settings"
+msgstr "无线设置"
+
+msgid "QModem page"
+msgstr "QModem 页面"
+
+msgid "USB mode"
+msgstr "USB 模式"
+
+msgid "USB 3.0 is faster. USB 2.0 can reduce 2.4 GHz Wi-Fi interference. Switching resets USB devices; reconnect them if needed."
+msgstr "USB 3.0 速度更快；USB 2.0 可减少对 2.4G WiFi 的干扰。切换会重置 USB 设备，必要时请重新插拔。"
+
+msgid "Current USB mode: USB 2.0 only"
+msgstr "当前 USB 模式：仅 USB 2.0"
+
+msgid "Current USB mode: USB 3.0"
+msgstr "当前 USB 模式：USB 3.0"
+
+msgid "Switch to USB 3.0"
+msgstr "切换到 USB 3.0"
+
+msgid "Switch to USB 2.0 only"
+msgstr "切换到仅 USB 2.0"
+
+msgid "USB mode changed. Reconnect USB devices if needed."
+msgstr "USB 模式已切换，必要时请重新插拔 USB 设备。"
+
+msgid "Unable to switch USB mode: %s"
+msgstr "无法切换 USB 模式：%s"
+
+msgid "USB 3.0 port not found."
+msgstr "未找到 USB 3.0 端口。"

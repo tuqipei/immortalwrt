@@ -1,0 +1,13 @@
+{
+	"admin/system/ds100": {
+		"title": "DS100 信息",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "ds100/info"
+		},
+		"depends": {
+			"acl": [ "luci-app-ds100" ]
+		}
+	}
+}

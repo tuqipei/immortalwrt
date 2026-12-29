@@ -1,0 +1,11 @@
+{
+	"luci-app-ds100": {
+		"description": "Allow the DS100 information page to read board information and switch the USB link mode.",
+		"read": {
+			"file": {
+				"/usr/sbin/ds100-info": [ "exec" ],
+				"/usr/sbin/ds100-usb": [ "exec" ]
+			}
+		}
+	}
+}

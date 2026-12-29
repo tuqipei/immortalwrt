@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+#
+# Apply the saved DS100 USB 2.0-only mode early at boot, before USB storage
+# is mounted. A late root hub is handled by 38-ds100-usb hotplug.
+
+START=10
+
+boot() {
+	/usr/sbin/ds100-usb apply || true
+}
+
+start() {
+	boot
+}
