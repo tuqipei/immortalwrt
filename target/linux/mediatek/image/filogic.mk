@@ -4959,7 +4959,7 @@ define Device/dinstar_ds100-256m
     kmod-usb-net-cdc-ncm kmod-usb-net-cdc-mbim kmod-usb-net-qmi-wwan \
     kmod-usb-serial-option kmod-usb-serial-qualcomm \
     uqmi umbim usb-modeswitch \
-    luci luci-i18n-base-zh-cn qmodem luci-app-qmodem-next ds100
+    luci luci-i18n-base-zh-cn qmodem luci-app-qmodem-next ds100 qfirehose
   DEVICE_PACKAGES += kmod-usb-storage kmod-usb-storage-uas kmod-usb-storage-extras \
     kmod-usb-hid kmod-fs-vfat kmod-fs-exfat kmod-fs-ntfs3 \
     kmod-usb-serial-ch341 kmod-usb-serial-ch348 kmod-usb-serial-cp210x \
