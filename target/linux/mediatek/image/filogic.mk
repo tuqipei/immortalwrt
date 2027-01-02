@@ -4960,7 +4960,7 @@ define Device/dinstar_ds100-256m
     kmod-usb3 kmod-usb-storage kmod-usb-net-cdc-ether kmod-usb-net-rndis \
     kmod-usb-net-cdc-ncm kmod-usb-net-cdc-mbim kmod-usb-serial-option \
     umbim usb-modeswitch \
-    luci luci-i18n-base-zh-cn qmodem luci-app-qmodem-next ds100 qfirehose
+    luci luci-i18n-base-zh-cn qmodem luci-app-qmodem-next ds100
   UBINIZE_OPTS := -E 5
   BLOCKSIZE := 128k
   PAGESIZE := 2048
