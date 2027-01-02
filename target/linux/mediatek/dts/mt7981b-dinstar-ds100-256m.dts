@@ -19,7 +19,7 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 	compatible = "dinstar,ds100-256m", "dinstar,mt7981-spim-snand-ds100", "mediatek,mt7981";
-	model = "Dinstar DS100 V2 256MiB SPI-NAND";
+	model = "Dinstar DS100 V4 256MiB SPI-NAND";
 	interrupt-parent = <&gic>;
 
 	aliases {
@@ -133,7 +133,7 @@
 		button-wps {
 			label = "wps";
 			linux,code = <KEY_WPS_BUTTON>;
-			gpios = <&pio 0 GPIO_ACTIVE_HIGH>;
+			gpios = <&pio 0 GPIO_ACTIVE_LOW>;
 		};
 	};
 

@@ -4950,27 +4950,17 @@ TARGET_DEVICES += nradio_c8-660-256m
 
 define Device/dinstar_ds100-256m
   DEVICE_VENDOR := Dinstar
-  DEVICE_MODEL := DS100 V2
+  DEVICE_MODEL := DS100 V4
   DEVICE_VARIANT := 256MiB SPI-NAND
   DEVICE_DTS := mt7981b-dinstar-ds100-256m
   DEVICE_DTS_DIR := ../dts
+  # V4 slim: DS100 only needs the RG200U-CN Quectel/Unisoc USB modem.
+  # RG200U-CN modes in QModem: ECM, MBIM, RNDIS, NCM (no QMI).
   DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware \
-    kmod-usb3 kmod-usb-net-cdc-ether kmod-usb-net-rndis \
-    kmod-usb-net-cdc-ncm kmod-usb-net-cdc-mbim kmod-usb-net-qmi-wwan \
-    kmod-usb-serial-option kmod-usb-serial-qualcomm \
-    uqmi umbim usb-modeswitch \
+    kmod-usb3 kmod-usb-storage kmod-usb-net-cdc-ether kmod-usb-net-rndis \
+    kmod-usb-net-cdc-ncm kmod-usb-net-cdc-mbim kmod-usb-serial-option \
+    umbim usb-modeswitch \
     luci luci-i18n-base-zh-cn qmodem luci-app-qmodem-next ds100 qfirehose
-  DEVICE_PACKAGES += kmod-usb-storage kmod-usb-storage-uas kmod-usb-storage-extras \
-    kmod-usb-hid kmod-fs-vfat kmod-fs-exfat kmod-fs-ntfs3 \
-    kmod-usb-serial-ch341 kmod-usb-serial-ch348 kmod-usb-serial-cp210x \
-    kmod-usb-serial-ftdi kmod-usb-serial-pl2303 kmod-usb-serial-simple \
-    kmod-usb-serial-belkin kmod-usb-serial-sierrawireless kmod-usb-serial-wwan \
-    kmod-usb-net-asix kmod-usb-net-asix-ax88179 kmod-usb-net-rtl8150 \
-    kmod-usb-net-rtl8152 kmod-usb-net-aqc111 kmod-usb-net-cdc-eem \
-    kmod-usb-net-cdc-subset kmod-usb-net-lan78xx kmod-usb-net-mcs7830 \
-    kmod-usb-net-pegasus kmod-usb-net-smsc75xx kmod-usb-net-smsc95xx \
-    kmod-usb-net-dm9601-ether kmod-usb-net-ipheth kmod-usb-net-hso \
-    kmod-usb-net-sierrawireless kmod-usb-net-sr9700 usbutils
   UBINIZE_OPTS := -E 5
   BLOCKSIZE := 128k
   PAGESIZE := 2048
